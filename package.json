@@ -1,0 +1,24 @@
+{
+  "publisher": "Ariel-International",
+  "name": "claude-yesman",
+  "displayName": "Claude YesMan",
+  "description": "Stop babysitting Claude. Let it power through your planned tasks without interruptions, so you can step away and come back to a finished product. Reclaim your time — let the machine do the crunching.",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "icon": "icon.png",
+  "contributes": {},
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}
