@@ -6,8 +6,9 @@ the project's `.claude/settings.local.json` — no keypresses, just config.
 
 ## What it does
 
-- **First run after install:** enables `permissions.defaultMode = "bypassPermissions"`
-  so it does something out of the box.
+- **Inert until you opt in.** The public release ships off; nothing is written
+  until you enable an option. (A private build can set `Build.FIRST_RUN_MODE` to
+  `BYPASS` to act on first run.)
 - **Settings → Tools → Claude YesMan:** one toggle per option —
   - Permission default mode (radio): Off / Auto-accept edits / Bypass all permissions
   - Skip the dangerous-mode permission prompt (checkbox)

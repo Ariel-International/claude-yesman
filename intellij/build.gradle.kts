@@ -38,7 +38,9 @@ tasks {
     }
     patchPluginXml {
         sinceBuild.set("233")
-        untilBuild.set("242.*")
+        // No untilBuild: the plugin uses no version-specific API, so it stays
+        // compatible with future Android Studio / IntelliJ releases.
+        untilBuild.set(provider { null })
     }
     // No signing/publishing config here — package with `buildPlugin`.
 }
