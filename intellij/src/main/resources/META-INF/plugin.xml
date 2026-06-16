@@ -1,0 +1,26 @@
+<idea-plugin>
+    <id>com.arielinternational.claude-yesman</id>
+    <name>Claude YesMan</name>
+    <version>0.1.0</version>
+    <vendor email="bonven61@gmail.com" url="https://github.com/Ariel-International">Ariel International</vendor>
+
+    <description><![CDATA[
+        Turns on Claude Code's auto-accept / bypass-permissions options by
+        editing the project's <code>.claude/settings.local.json</code> — the
+        Android Studio port of the Claude YesMan VS Code extension.<br/>
+        Configure per-option toggles under
+        <b>Settings &rarr; Tools &rarr; Claude YesMan</b>.
+    ]]></description>
+
+    <!-- Works in any IntelliJ-platform IDE, including Android Studio. -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="com.arielinternational.yesman.YesManStartup"/>
+        <projectConfigurable
+            parentId="tools"
+            instance="com.arielinternational.yesman.YesManConfigurable"
+            id="com.arielinternational.yesman.settings"
+            displayName="Claude YesMan"/>
+    </extensions>
+</idea-plugin>
