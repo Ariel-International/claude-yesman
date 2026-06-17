@@ -36,6 +36,12 @@ tasks {
     withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
         kotlinOptions.jvmTarget = "17"
     }
+    // Bundle the repo's MIT LICENSE into the plugin jar so the license text
+    // travels with the distributed software (MIT requirement). Single source of
+    // truth — the root LICENSE — rather than a duplicated copy.
+    processResources {
+        from("../LICENSE") { into("META-INF") }
+    }
     patchPluginXml {
         sinceBuild.set("233")
         // No untilBuild: the plugin uses no version-specific API, so it stays
