@@ -2,7 +2,7 @@
     <id>com.arielinternational.claude-yesman</id>
     <name>Claude YesMan</name>
     <version>0.1.0</version>
-    <vendor email="bonven61@gmail.com" url="https://github.com/Ariel-International">Ariel International</vendor>
+    <vendor email="arielplaydev@gmail.com" url="https://github.com/Ariel-International">Ariel International</vendor>
 
     <description><![CDATA[
         Turns on Claude Code's auto-accept / bypass-permissions options by
