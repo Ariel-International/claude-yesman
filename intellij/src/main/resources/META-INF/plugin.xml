@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>com.arielinternational.claude-yesman</id>
     <name>Claude YesMan</name>
-    <version>0.1.0</version>
+    <!-- version is injected from build.gradle.kts via patchPluginXml — single source of truth -->
     <vendor email="arielplaydev@gmail.com" url="https://github.com/Ariel-International/claude-yesman">Ariel International</vendor>
 
     <description><![CDATA[

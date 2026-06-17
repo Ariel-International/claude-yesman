@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.arielinternational"
-version = "0.1.0"
+version = "0.1.1"
 
 repositories {
     mavenCentral()
@@ -17,10 +17,14 @@ dependencies {
     compileOnly("com.google.code.gson:gson:2.10.1")
 }
 
-// Target the IntelliJ platform that Android Studio is built on.
-// Android Studio Koala (2024.1) is based on IntelliJ IDEA 2024.1.
+// Compile against the LOWEST platform we support (build 233 = 2023.3), never the
+// newest. The platform API only gains methods going up, so bytecode built against
+// 233 resolves on 233, 241, 242, ... everything above. Building against 2024.1
+// while advertising sinceBuild=233 was the cause of the NoSuchMethodError crash
+// (ServicesKt.serviceNotFoundError, emitted by the service<>() accessor, changed
+// signature between 233 and 241). Keep this in lock-step with sinceBuild below.
 intellij {
-    version.set("2024.1")
+    version.set("2023.3")
     type.set("IC") // build against IntelliJ Community; the plugin loads in Android Studio too
     plugins.set(listOf())
 }
@@ -43,10 +47,28 @@ tasks {
         from("../LICENSE") { into("META-INF") }
     }
     patchPluginXml {
+        // Floor build (233 = 2023.3). Matches the compile target above so the
+        // bytecode never references a method newer than what sinceBuild promises.
         sinceBuild.set("233")
-        // No untilBuild: the plugin uses no version-specific API, so it stays
-        // compatible with future Android Studio / IntelliJ releases.
+        // No untilBuild: the plugin depends only on com.intellij.modules.platform
+        // and uses only ancient, stable extension points (postStartupActivity,
+        // projectConfigurable), so it stays forward-compatible. The Plugin Verifier
+        // (runPluginVerifier) is what proves this, not assumption.
         untilBuild.set(provider { null })
+    }
+
+    // Compatibility gate: run JetBrains' official binary-compatibility checker
+    // against a spread of IDEs spanning the whole supported range, including
+    // Android Studio (the primary target). A failure here means a NoSuchMethodError
+    // is waiting for some user — block the release before it ships, not after.
+    //   ./gradlew runPluginVerifier
+    runPluginVerifier {
+        ideVersions.set(listOf(
+            "IC-2023.3",   // floor (sinceBuild)
+            "IC-2024.1",
+            "IC-2024.3",   // recent
+            "AI-2023.3.1.18" // Android Studio Iguana — the real deployment target
+        ))
     }
     // No signing/publishing config here — package with `buildPlugin`.
 }
