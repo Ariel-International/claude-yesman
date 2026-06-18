@@ -22,5 +22,8 @@
             instance="com.arielinternational.yesman.YesManConfigurable"
             id="com.arielinternational.yesman.settings"
             displayName="Claude YesMan"/>
+        <statusBarWidgetFactory
+            id="ClaudeYesManWidget"
+            implementation="com.arielinternational.yesman.YesManStatusBarWidgetFactory"/>
     </extensions>
 </idea-plugin>

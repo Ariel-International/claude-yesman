@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.arielinternational"
-version = "0.1.1"
+version = "0.1.4"
 
 repositories {
     mavenCentral()

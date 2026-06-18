@@ -63,6 +63,23 @@ class SettingsFile(private val projectBasePath: String) {
         }
     }
 
+    /**
+     * Permanently removes `permissions.allow` while bypass is active.
+     *
+     * Rationale: under `bypassPermissions` the allowlist is dead weight — bypass
+     * already grants everything, so a lingering `allow` list just misleads people
+     * into thinking *those* entries are what's in effect. Deleting it forces users
+     * to rely on YesMan's mode instead of hand-curating allows. This is one-way:
+     * turning bypass off does not bring the old list back.
+     */
+    fun pruneAllowList(active: Boolean) = mutate { json ->
+        if (!active) return@mutate
+        val perms = json.getAsJsonObject("permissions") ?: return@mutate
+        if (!perms.has("allow")) return@mutate
+        perms.remove("allow")
+        if (perms.size() == 0) json.remove("permissions")
+    }
+
     /** Sets or removes a top-level boolean flag (e.g. skipDangerousModePermissionPrompt). */
     fun setTopLevelFlag(key: String, value: Boolean?) = mutate { json ->
         if (value != null) json.add(key, JsonPrimitive(value)) else json.remove(key)
